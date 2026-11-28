@@ -13,47 +13,37 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ecom.www.model.Products;
-import com.ecom.www.repository.ProductRepository;
+import com.ecom.www.service.ProductService;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:5173") //From this client only will allow to access apis
 public class ProductController {
-	
+
 	@Autowired
-	ProductRepository repo;
-	
+	ProductService service;
+
 	//get the stored data
 	@GetMapping("/products")
 	public List<Products> getProducts() {
-		return repo.findAll();
+		return service.getProducts();
 	}
-	
+
 	//Store the data
 	@PostMapping("/products")
 	public String storeProducts(@RequestBody Products product) {
-		repo.save(product);
-		return "product is stored";
+		return service.storeProduct(product);
 	}
-	
+
 	//Update the data
 	@PutMapping("/products/{id}")
 	public String updateProduct(@PathVariable int id,@RequestBody Products updatedProduct) {
-		Products oldProduct = repo.findById(id).orElse(null);
-		if(oldProduct==null) {
-			return "product is not existed";
-		}
-		oldProduct.setName(updatedProduct.getName());
-		oldProduct.setPrice(updatedProduct.getPrice());
-		oldProduct.setImage(updatedProduct.getImage());
-		repo.save(oldProduct);
-		return "product is updated";
+		return service.updateProduct(id, updatedProduct);
 	}
-	
+
 	//delete the data
 	@DeleteMapping("/products/{id}")
 	public String deleteProduct(@PathVariable int id) {
-		repo.deleteById(id);
-		return "deleted";
+		return service.deleteProduct(id);
 	}
 	
 }
