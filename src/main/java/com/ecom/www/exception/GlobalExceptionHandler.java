@@ -2,6 +2,7 @@ package com.ecom.www.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -19,5 +20,11 @@ public class GlobalExceptionHandler {
 	@ExceptionHandler(ProductAlreadyExistsException.class)
 	public ResponseEntity<String> handleAlreadyExists(ProductAlreadyExistsException ex) {
 		return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+	}
+
+	//401 - wrong email or password while login
+	@ExceptionHandler(AuthenticationException.class)
+	public ResponseEntity<String> handleBadLogin(AuthenticationException ex) {
+		return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("invalid email or password");
 	}
 }
