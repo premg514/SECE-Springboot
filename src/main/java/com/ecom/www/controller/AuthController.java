@@ -5,7 +5,10 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 
+import com.ecom.www.model.LoginResponse;
 import com.ecom.www.model.User;
 import com.ecom.www.service.AuthService;
 
@@ -24,11 +27,15 @@ public class AuthController {
 		return authService.register(user);
 	}
 
-	// anyone can login, returns a JWT token
+	// anyone can login, returns a JWT token and the user's role
 	// body: {"email":"prem@gmail.com", "password":"1234"}
 	@PostMapping("/auth/login")
-	public String login(@RequestBody User user) {
-		return authService.login(user);
+	public ResponseEntity<?> login(@RequestBody User user) {
+		LoginResponse response = authService.login(user);
+		if (response == null) {
+			return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("invalid email or password");
+		}
+		return ResponseEntity.ok(response);
 	}
 
 }

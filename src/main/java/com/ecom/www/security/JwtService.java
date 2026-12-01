@@ -25,6 +25,11 @@ public class JwtService {
 		return Keys.hmacShaKeyFor(SECRET.getBytes());
 	}
 
+	
+	
+	
+	
+	
 	// create a token that stores the email and role
 	public String generateToken(String email, String role) {
 		return Jwts.builder()
@@ -36,6 +41,13 @@ public class JwtService {
 				.compact();
 	}
 
+	
+	
+	
+	
+	
+	
+	
 	// read the data from the token
 	// throws an exception if the token is invalid or expired
 	public Claims getClaims(String token) {

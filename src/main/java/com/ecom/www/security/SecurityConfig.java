@@ -47,11 +47,24 @@ public class SecurityConfig {
 
 		return http.build();
 	}
+	
+	
+	
+	
+	
+	
 
 	// used to encrypt passwords and to check them during login
 	@Bean
 	public PasswordEncoder passwordEncoder() {
 		return new BCryptPasswordEncoder();
 	}
+	
+	
+	
+	
+	
+	
+	
 
 }
