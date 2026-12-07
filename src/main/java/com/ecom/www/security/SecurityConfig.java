@@ -20,6 +20,9 @@ public class SecurityConfig {
 	@Autowired
 	JwtFilter jwtFilter;
 
+	@Autowired
+	RateLimitFilter rateLimitFilter;
+
 	// all security rules are here
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -42,6 +45,8 @@ public class SecurityConfig {
 			)
 			// return 401 when there is no token or the token is invalid
 			.exceptionHandling(ex -> ex.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
+			// check the request limit first (runs after CORS, so 429 responses still reach the React app)
+			.addFilterBefore(rateLimitFilter, UsernamePasswordAuthenticationFilter.class)
 			// check the JWT token before Spring's own login filter
 			.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 

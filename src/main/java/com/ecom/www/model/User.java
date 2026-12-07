@@ -15,7 +15,7 @@ public class User {
 	@GeneratedValue(strategy = GenerationType.IDENTITY) //id is auto incremented by MySQL
 	private int id;
 
-	@Column(unique = true)
+	@Column(unique = true)   //unique also creates an index, so findByEmail() during login is fast
 	private String email;    //used for login, one account per email
 	private String password; //stored as BCrypt hash, never the plain password
 	private String role;     //"USER" or "ADMIN"

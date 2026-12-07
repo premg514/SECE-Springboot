@@ -1,11 +1,19 @@
 package com.ecom.www.model;
 
+import java.io.Serializable;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
+import jakarta.persistence.Table;
 
 @Entity
-public class Products {
+@Table(indexes = {
+	@Index(name = "idx_products_name", columnList = "name"),   //fast search by product name
+	@Index(name = "idx_products_price", columnList = "price")  //fast filter by price range
+})
+public class Products implements Serializable { //Serializable so products can be stored in the Redis cache
 	@Id
 	int id;
 	@Column

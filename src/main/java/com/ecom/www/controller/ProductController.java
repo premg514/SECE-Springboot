@@ -1,4 +1,4 @@
-package com.ecom.www.controller;
+	package com.ecom.www.controller;
 
 import java.util.List;
 
@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ecom.www.model.Products;
@@ -26,6 +27,18 @@ public class ProductController {
 	@GetMapping("/products")
 	public List<Products> getProducts() {
 		return service.getProducts();
+	}
+
+	//search by name -> /products/search?name=pho
+	@GetMapping("/products/search")
+	public List<Products> searchProducts(@RequestParam String name) {
+		return service.searchByName(name);
+	}
+
+	//filter by price -> /products/price?min=100&max=500
+	@GetMapping("/products/price")
+	public List<Products> getProductsByPrice(@RequestParam int min, @RequestParam int max) {
+		return service.getByPriceRange(min, max);
 	}
 
 	//Store the data
